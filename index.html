@@ -1576,9 +1576,295 @@
 </div>
 
 <div class="sections" id="packageunit_sections" style="display:none;">
+  <!-- PACKAGE UNIT: equipment + indoor side -->
   <div class="section">
     <h2>Package Unit</h2>
-    <p style="color:#9ca3af; font-size:0.85rem;">Package Unit fields are coming soon.</p>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Year</label>
+        <input type="text" id="pk_year" placeholder="2024" maxlength="4">
+      </div>
+      <div class="field">
+        <label>Brand</label>
+        <select id="pk_brand">
+          <option>Carrier</option>
+          <option>Trane</option>
+          <option>Lennox</option>
+          <option>Goodman</option>
+          <option>Rheem</option>
+          <option>American Standard</option>
+          <option>Bryant</option>
+          <option>Nordyne</option>
+          <option>Daikin</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="text" id="pk_brand_other" placeholder="Enter brand..." style="display:none; margin-top:6px;">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Tonnage</label>
+        <select id="pk_tons">
+          <option>1.5</option>
+          <option>2</option>
+          <option>2.5</option>
+          <option selected>3</option>
+          <option>3.5</option>
+          <option>4</option>
+          <option>5</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Unit Type</label>
+        <select id="pk_type">
+          <option value="heat pump">Heat Pump</option>
+          <option value="gas/electric">Gas/Electric (Gas Pack)</option>
+          <option value="AC with electric heat">AC with Electric Heat</option>
+          <option value="dual fuel">Dual Fuel (Gas + Heat Pump)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" id="pk_btu_field" style="display:none;">
+      <label>Gas Heat Input (BTU)</label>
+      <select id="pk_btu">
+        <option value="">-- Select --</option>
+        <option value="40,000">40,000 BTU</option>
+        <option value="60,000">60,000 BTU</option>
+        <option value="80,000">80,000 BTU</option>
+        <option value="100,000">100,000 BTU</option>
+        <option value="120,000">120,000 BTU</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Unit Location</label>
+      <select id="pk_location">
+        <option value="on a ground pad">Ground Pad</option>
+        <option value="on the roof">Roof</option>
+        <option value="on a stand">Stand / Platform</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Filter Location</label>
+      <select id="pk_filter_loc">
+        <option value="at the return grille">At Return Grille</option>
+        <option value="in the unit">In Unit</option>
+        <option value="in the ceiling">In Ceiling</option>
+        <option value="in the wall">In Wall</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Filter Size</label>
+        <input type="text" id="pk_filter_size" placeholder="20x25x1">
+      </div>
+      <div class="field">
+        <label>Filter Condition</label>
+        <select id="pk_filter_cond">
+          <option value="clean">Clean</option>
+          <option value="slightly dirty" selected>Slightly Dirty</option>
+          <option value="dirty">Dirty</option>
+          <option value="very dirty">Very Dirty</option>
+          <option value="clogged">Clogged</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Filter Action</label>
+      <select id="pk_filter_action">
+        <option value="replaced">Replaced</option>
+        <option value="left in place - within service life">Left in Place</option>
+        <option value="customer to replace">Customer to Replace</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Indoor Coil Condition</label>
+      <select id="pk_in_coil">
+        <option value="">-- Select --</option>
+        <option value="clean" selected>Clean</option>
+        <option value="slightly dirty">Slightly Dirty</option>
+        <option value="chemically cleaned">Dirty - Chemically Cleaned</option>
+        <option value="dirty and needs to be cleaned">Dirty - Needs Cleaning</option>
+        <option value="not checked">Not Checked</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Blower Wheel Condition</label>
+      <select id="pk_blower">
+        <option value="clean">Clean</option>
+        <option value="slightly dirty">Slightly Dirty</option>
+        <option value="chemically cleaned">Dirty - Chemically Cleaned</option>
+        <option value="dirty and needs to be cleaned">Dirty - Needs Cleaning</option>
+      </select>
+    </div>
+
+    <div class="toggle-row">
+      <input type="checkbox" id="pk_has_blower_cap">
+      <label for="pk_has_blower_cap">Unit has blower capacitor</label>
+    </div>
+
+    <div id="pk_blower_cap_fields" style="display:none;">
+      <div class="field-row">
+        <div class="field">
+          <label>Blower Cap. Spec (MFD)</label>
+          <input type="text" id="pk_blower_cap_spec" placeholder="10">
+        </div>
+        <div class="field">
+          <label>Blower Cap. Measured</label>
+          <input type="text" id="pk_blower_cap_actual" placeholder="9.5">
+        </div>
+      </div>
+      <div class="field">
+        <label>Blower Cap. Status</label>
+        <select id="pk_blower_cap_status">
+          <option value="in">In Spec</option>
+          <option value="out">Not In Spec</option>
+          <option value="replaced">Not In Spec - Replaced With Customer Approval</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Condensate Drain</label>
+      <select id="pk_drain">
+        <option value="none">Not Checked</option>
+        <option value="flushed">Drain Line &amp; P-Trap Flushed</option>
+      </select>
+    </div>
+
+    <div class="field" id="pk_gas_checks" style="display:none;">
+      <label>Gas Heat Checks</label>
+      <div class="check-btns">
+        <label class="check-btn"><input type="checkbox" id="pk_pressure_switch">Was pressure switch tubing removed and cleared?</label>
+        <label class="check-btn"><input type="checkbox" id="pk_flame_sensor">Was flame sensor removed and cleaned?</label>
+        <label class="check-btn"><input type="checkbox" id="pk_heat_exchanger">Was heat exchanger tested for cracks?</label>
+      </div>
+    </div>
+
+    <div id="pk_heatstrips_wrap">
+      <div class="toggle-row">
+        <input type="checkbox" id="pk_heatstrips">
+        <label for="pk_heatstrips">Were heat strips checked?</label>
+      </div>
+      <div class="field" id="pk_heatstrips_field" style="display:none;">
+        <label>Heat Strips Status</label>
+        <select id="pk_heat_status">
+          <option value="properly">Operating Properly</option>
+          <option value="not properly">Not Operating Properly</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Temp Split Return (F)</label>
+        <input type="text" id="pk_temp_return" placeholder="78">
+      </div>
+      <div class="field">
+        <label>Temp Split Supply (F)</label>
+        <input type="text" id="pk_temp_supply" placeholder="56">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Temp Split Status</label>
+      <select id="pk_temp_status">
+        <option value="within">Within Specs</option>
+        <option value="not within">Not Within Specs</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Additional Notes</label>
+      <input type="text" id="pk_notes" placeholder="Optional...">
+    </div>
+  </div>
+
+  <!-- PACKAGE UNIT: outdoor (condensing) side -->
+  <div class="section" id="pk_outdoor_section">
+    <h2>Outdoor Side</h2>
+
+    <div class="field">
+      <label>Outdoor Coil Condition</label>
+      <select id="pk_out_coil">
+        <option value="clean">Clean</option>
+        <option value="slightly dirty">Slightly Dirty</option>
+        <option value="chemically cleaned">Dirty - Chemically Cleaned</option>
+        <option value="dirty and needs to be cleaned">Dirty - Needs Cleaning</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Contactor Status</label>
+      <select id="pk_contactor">
+        <option value="properly">Operating Properly</option>
+        <option value="not properly">Not Operating Properly</option>
+        <option value="pitted">Pitted - Should Be Replaced</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Capacitor Spec (MFD)</label>
+        <input type="text" id="pk_cap_spec" placeholder="35/5">
+      </div>
+      <div class="field">
+        <label>Capacitor Measured</label>
+        <input type="text" id="pk_cap_actual" placeholder="34.1/4.9">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Capacitor Status</label>
+      <select id="pk_cap_status">
+        <option value="in">In Spec</option>
+        <option value="out">Not In Spec</option>
+        <option value="replaced">Not In Spec - Replaced With Customer Approval</option>
+      </select>
+    </div>
+
+    <div id="pk_defrost_wrap">
+      <div class="toggle-row">
+        <input type="checkbox" id="pk_defrost">
+        <label for="pk_defrost">Was defrost checked?</label>
+      </div>
+      <div class="field" id="pk_defrost_field" style="display:none;">
+        <label>Defrost Status</label>
+        <select id="pk_defrost_status">
+          <option value="properly">Operating Properly</option>
+          <option value="not properly">Not Operating Properly</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Refrigerant Test Mode</label>
+      <select id="pk_ref_mode">
+        <option value="cooling">Cooling</option>
+        <option value="heating">Heating</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Refrigerant Status</label>
+      <select id="pk_ref_status">
+        <option value="within">Within Manufacturer Specifications</option>
+        <option value="low">Low - System Needs Refrigerant</option>
+      </select>
+    </div>
+
+    <div class="field" id="pk_ref_added_fields" style="display:none;">
+      <label>Amount of Refrigerant Added (lbs)</label>
+      <input type="text" id="pk_ref_added_amount" placeholder="2">
+    </div>
   </div>
 </div>
 
@@ -2263,13 +2549,45 @@
     // unless picked) and "Clean" on cooling calls. Once the tech picks a value
     // themselves, switching call types no longer overrides it.
     let inCoilTouched = false;
+    let pkCoilTouched = false;
     document.getElementById('in_coil').addEventListener('change', function() {
         inCoilTouched = true;
     });
+    document.getElementById('pk_in_coil').addEventListener('change', function() {
+        pkCoilTouched = true;
+    });
     function syncCoilConditionDefault() {
-        if (inCoilTouched) return;
-        document.getElementById('in_coil').value =
-            v('call_type').indexOf('heating') === 0 ? '' : 'clean';
+        const coilDefault = v('call_type').indexOf('heating') === 0 ? '' : 'clean';
+        if (!inCoilTouched) document.getElementById('in_coil').value = coilDefault;
+        if (!pkCoilTouched) document.getElementById('pk_in_coil').value = coilDefault;
+    }
+
+    // Package unit: one cabinet, four flavors. Gas types get a heat input and
+    // gas heat checks; heat pump types get defrost; electric types get heat
+    // strips. A heating call on a gas pack has no outdoor (refrigerant) side.
+    function pkHasGas()      { return v('pk_type') === 'gas/electric' || v('pk_type') === 'dual fuel'; }
+    function pkIsHeatPump()  { return v('pk_type') === 'heat pump' || v('pk_type') === 'dual fuel'; }
+    function pkHasStrips()   { return v('pk_type') === 'heat pump' || v('pk_type') === 'AC with electric heat'; }
+    function pkOutdoorHidden() { return isHeatingCall() && v('pk_type') === 'gas/electric'; }
+    function pkShowGasChecks() { return isHeatingCall() && pkHasGas(); }
+
+    let pkRefModeTouched = false;
+    document.getElementById('pk_ref_mode').addEventListener('change', function() {
+        pkRefModeTouched = true;
+    });
+
+    function syncPackageUnit() {
+        const outdoorHidden = pkOutdoorHidden();
+        document.getElementById('pk_btu_field').style.display = pkHasGas() ? '' : 'none';
+        document.getElementById('pk_gas_checks').style.display = pkShowGasChecks() ? '' : 'none';
+        document.getElementById('pk_heatstrips_wrap').style.display = pkHasStrips() ? '' : 'none';
+        document.getElementById('pk_defrost_wrap').style.display = pkIsHeatPump() ? '' : 'none';
+        document.getElementById('pk_outdoor_section').style.display = outdoorHidden ? 'none' : '';
+        document.getElementById('packageunit_sections').classList.toggle('single-column', outdoorHidden);
+        if (!pkRefModeTouched) {
+            document.getElementById('pk_ref_mode').value =
+                (pkIsHeatPump() && isHeatingCall()) ? 'heating' : 'cooling';
+        }
     }
 
     document.querySelectorAll('#call_type_btns button').forEach(function(btn) {
@@ -2279,6 +2597,7 @@
             syncRefModeDefault();
             syncCallTypeButtons();
             syncOutdoorVisibility();
+            syncPackageUnit();
             generateNote();
         });
     });
@@ -2518,6 +2837,162 @@
         generateNote();
     });
 
+    document.getElementById('pk_brand').addEventListener('change', function() {
+        document.getElementById('pk_brand_other').style.display = this.value === 'Other' ? '' : 'none';
+    });
+    document.getElementById('pk_has_blower_cap').addEventListener('change', function() {
+        document.getElementById('pk_blower_cap_fields').style.display = this.checked ? '' : 'none';
+    });
+    document.getElementById('pk_heatstrips').addEventListener('change', function() {
+        document.getElementById('pk_heatstrips_field').style.display = this.checked ? '' : 'none';
+    });
+    document.getElementById('pk_defrost').addEventListener('change', function() {
+        document.getElementById('pk_defrost_field').style.display = this.checked ? '' : 'none';
+    });
+    document.getElementById('pk_ref_status').addEventListener('change', function() {
+        document.getElementById('pk_ref_added_fields').style.display = this.value === 'low' ? '' : 'none';
+    });
+    document.getElementById('pk_type').addEventListener('change', function() {
+        syncPackageUnit();
+        generateNote();
+    });
+
+    function buildPackageUnitNote(locationLine) {
+        const year       = v('pk_year');
+        const brand      = v('pk_brand') === 'Other' ? (v('pk_brand_other') || 'Other') : v('pk_brand');
+        const tons       = v('pk_tons');
+        const type       = v('pk_type');
+        const btu        = v('pk_btu');
+        const location   = v('pk_location');
+        const filterLoc  = v('pk_filter_loc');
+        const filterSize = v('pk_filter_size');
+        const filterCond = v('pk_filter_cond');
+        const filterAct  = v('pk_filter_action');
+        const inCoil     = v('pk_in_coil');
+        const blower     = v('pk_blower');
+        const drain      = v('pk_drain');
+        const tempRet    = v('pk_temp_return');
+        const tempSup    = v('pk_temp_supply');
+        const tempSt     = v('pk_temp_status');
+        const notes      = v('pk_notes');
+
+        const typeText = {
+            'heat pump': 'package heat pump',
+            'gas/electric': 'gas/electric package unit',
+            'AC with electric heat': 'package air conditioner with electric heat',
+            'dual fuel': 'dual fuel package unit'
+        }[type];
+        const yearPart = year ? `${year} ` : '';
+        const gasPart  = pkHasGas() && btu ? ` with ${btu.charAt(0) === '8' ? 'an' : 'a'} ${btu} BTU gas heat section` : '';
+
+        let note = `${yearPart}${brand} ${tons} ton ${typeText}${gasPart} located ${location}. `;
+
+        if (filterSize) {
+            note += filterAct === 'customer to replace'
+                ? `System is filtered ${filterLoc} with a ${filterSize} filter that was ${filterCond}. Customer to replace filter. `
+                : `System is filtered ${filterLoc} with a ${filterSize} filter that was ${filterCond} and was ${filterAct}. `;
+        }
+
+        if (inCoil === 'chemically cleaned') {
+            note += `Indoor coil was inspected, found dirty, and was chemically cleaned. `;
+        } else if (inCoil === 'dirty and needs to be cleaned') {
+            note += `Indoor coil was inspected, found dirty, and needs to be chemically cleaned. `;
+        } else if (inCoil && inCoil !== 'not checked') {
+            note += `Indoor coil was inspected and is ${inCoil}. `;
+        }
+
+        note += blower === 'chemically cleaned'
+            ? `Blower wheel was inspected, found dirty, and was chemically cleaned. `
+            : blower === 'dirty and needs to be cleaned'
+            ? `Blower wheel was inspected, found dirty, and needs to be cleaned. `
+            : `Blower wheel was inspected and is ${blower}. `;
+
+        const bCapSpec = v('pk_blower_cap_spec');
+        const bCapActual = v('pk_blower_cap_actual');
+        if (chk('pk_has_blower_cap') && bCapSpec && bCapActual) {
+            const bCapStatus = v('pk_blower_cap_status');
+            if (bCapStatus === 'in') {
+                note += `Blower capacitor is a ${bCapSpec} MFD and measured ${bCapActual} and is in spec. `;
+            } else if (bCapStatus === 'replaced') {
+                note += `Blower capacitor is a ${bCapSpec} MFD and measured ${bCapActual} and is not in spec. Capacitor was replaced with customer approval. `;
+            } else {
+                note += `Blower capacitor is a ${bCapSpec} MFD and measured ${bCapActual} and is not in spec and should be replaced for continuous operation. `;
+            }
+        }
+
+        if (drain === 'flushed') {
+            note += `Condensate drain line and P-trap were flushed and cleared. `;
+        }
+
+        if (pkShowGasChecks()) {
+            if (chk('pk_pressure_switch')) note += `Pressure switch tubing was removed and cleared. `;
+            if (chk('pk_flame_sensor'))    note += `Flame sensor was removed and cleaned. `;
+            if (chk('pk_heat_exchanger'))  note += `Heat exchanger was tested for cracks, and none were observed. `;
+        }
+
+        if (pkHasStrips() && chk('pk_heatstrips')) {
+            note += v('pk_heat_status') === 'properly'
+                ? `Electric heat strips were tested for operation and are operating properly. `
+                : `Electric heat strips were tested for operation and are not operating properly. `;
+        }
+
+        if (!pkOutdoorHidden()) {
+            const outCoil = v('pk_out_coil');
+            note += outCoil === 'chemically cleaned'
+                ? `Outdoor coil was inspected, found dirty, and was chemically cleaned. `
+                : outCoil === 'dirty and needs to be cleaned'
+                ? `Outdoor coil was inspected, found dirty, and needs to be chemically cleaned. `
+                : `Outdoor coil was inspected and is ${outCoil}. `;
+
+            const contactor = v('pk_contactor');
+            if (contactor === 'properly') {
+                note += `Contactor was tested for operation and is operating properly. `;
+            } else if (contactor === 'not properly') {
+                note += `Contactor was tested for operation and is not operating properly. `;
+            } else {
+                note += `Contactor was inspected and is pitted and should be replaced. `;
+            }
+
+            const capSpec = v('pk_cap_spec');
+            const capActual = v('pk_cap_actual');
+            if (capSpec && capActual) {
+                const capStatus = v('pk_cap_status');
+                if (capStatus === 'in') {
+                    note += `Capacitor is a ${capSpec} MFD and measured ${capActual} MFD and is in spec. `;
+                } else if (capStatus === 'replaced') {
+                    note += `Capacitor is a ${capSpec} MFD and measured ${capActual} MFD and is not in spec. Capacitor was replaced with customer approval. `;
+                } else {
+                    note += `Capacitor is a ${capSpec} MFD and measured ${capActual} MFD and is not in spec and should be replaced. `;
+                }
+            }
+
+            if (pkIsHeatPump() && chk('pk_defrost')) {
+                note += v('pk_defrost_status') === 'properly'
+                    ? `Defrost was tested and is operating properly. `
+                    : `Defrost was tested and is not operating properly. `;
+            }
+
+            const refMode = v('pk_ref_mode');
+            const refAmount = v('pk_ref_added_amount');
+            if (v('pk_ref_status') === 'within') {
+                note += `Refrigerant pressures were tested in ${refMode} and are within manufacturer specifications. `;
+            } else if (refAmount) {
+                note += `Refrigerant pressures were tested in ${refMode} and were not within manufacturer specifications. System was found to be low on refrigerant. ${refAmount} lbs of refrigerant was added to bring the system back to manufacturer specifications. `;
+            } else {
+                note += `Refrigerant pressures were tested in ${refMode} and are not within manufacturer specifications. System is low on refrigerant. `;
+            }
+        }
+
+        if (tempRet && tempSup) {
+            note += `System has a ${tempRet}-${tempSup} temperature split and is ${tempSt} specs.`;
+        }
+
+        note = note.trim();
+        if (notes) note += ` ${notes}`;
+
+        return `${locationLine}Package Unit\n${note}`;
+    }
+
     function buildMiniSplitNote(locationLine) {
         const outYear      = v('ms_out_year');
         const outBrand     = v('ms_out_brand') === 'Other' ? (v('ms_out_brand_other') || 'Other') : v('ms_out_brand');
@@ -2613,7 +3088,7 @@
             return;
         }
         if (systemType === 'package unit') {
-            document.getElementById('noteOutput').textContent = `${locationLine}Package Unit fields are coming soon.`;
+            document.getElementById('noteOutput').textContent = buildPackageUnitNote(locationLine);
             return;
         }
 
@@ -2827,19 +3302,24 @@
         // sync with those handlers automatically.
         ['area_of_home', 'system_type', 'in_brand', 'in_coil_brand', 'out_brand', 'in_btu',
          'in_has_blower_cap', 'in_heatstrips', 'out_defrost', 'out_ref_status',
-         'ms_out_brand', 'ms_out_btu', 'ms_out_ref_status', 'ms1_brand'].forEach(function(id) {
+         'ms_out_brand', 'ms_out_btu', 'ms_out_ref_status', 'ms1_brand',
+         'pk_brand', 'pk_has_blower_cap', 'pk_heatstrips', 'pk_defrost', 'pk_ref_status'].forEach(function(id) {
             document.getElementById(id).dispatchEvent(new Event('change'));
         });
 
         inCoilTouched = false;
+        pkCoilTouched = false;
         refModeTouched = false;
+        pkRefModeTouched = false;
         syncCoilConditionDefault();
         syncDualFuelOutdoor();
         syncCallTypeButtons();
         syncOutdoorVisibility();
+        syncPackageUnit();
         generateNote();
     }
 
+    syncPackageUnit();
     generateNote();
 </script>
 
